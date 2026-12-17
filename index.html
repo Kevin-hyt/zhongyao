@@ -8247,6 +8247,7 @@ const CHAPTERS = DATA.chapters.map((rawChapter, chapterIndex) => {
         chapterName: chapter.name,
         sectionIndex,
         sectionName: section.name,
+        sectionLabel: section.name === '全部药材' ? '' : section.name,
         globalIndex: HERBS.length
       };
       herb.natureText = formatNature(herb);
@@ -8269,6 +8270,10 @@ function chapterById(id) {
 }
 function herbById(id) {
   return HERB_MAP.get(id);
+}
+
+function herbContext(herb) {
+  return herb.sectionLabel ? `${herb.chapterName} · ${herb.sectionLabel}` : herb.chapterName;
 }
 
 /* ============================== 2. 存储层 ============================== */
@@ -9168,6 +9173,8 @@ function renderMap() {
     const done = chapterPassedCount(chapter) === chapter.herbs.length;
     const threshold = Math.round(state.settings.unlockThreshold * 100);
     const sectionCount = chapter.sections.length;
+    const sectioned = !(sectionCount === 1 && chapter.sections[0].name === '全部药材');
+    const chapterMeta = `${chapter.herbs.length} 味${sectioned ? ` · ${sectionCount} 节` : ''}${wrong ? ` · 错题 ${wrong}` : ''}`;
     return `
       <button class="chapter-card ${unlocked ? '' : 'is-locked'} ${done ? 'is-done' : ''}"
         data-action="${unlocked ? 'open-chapter' : ''}" data-chapter="${chapter.id}"
@@ -9178,7 +9185,7 @@ function renderMap() {
           <span class="cc-lock">${unlocked ? (done ? '<span class="cc-done">已通关</span>' : '') : '🔒'}</span>
         </span>
         <span class="cc-title">${escapeHTML(chapter.name)}</span>
-        <span class="cc-meta">${chapter.herbs.length} 味 · ${sectionCount} 节${wrong ? ` · 错题 ${wrong}` : ''}</span>
+        <span class="cc-meta">${chapterMeta}</span>
         <span class="cc-progress">
           <span class="bar"><span style="width:${Math.round(mastery * 100)}%"></span></span>
           <em>${Math.round(mastery * 100)}%</em>
@@ -9239,7 +9246,7 @@ function renderMap() {
       <div class="map-foot">
         <p>当前规则：按章解锁 <b>${state.settings.sequentialUnlock ? '开' : '关'}</b> · 解锁阈值 <b>${Math.round(state.settings.unlockThreshold * 100)}%</b> · 间隔复习 <b>${state.settings.ebbinghaus ? '开' : '关'}</b></p>
         <div class="actions" style="gap:12px">
-          <button class="link-btn" data-action="nav-overview">全部药材总览 →</button>
+          <button class="link-btn" data-action="nav-overview">药物总览 →</button>
           <button class="link-btn" data-action="open-settings">调整规则</button>
         </div>
       </div>
@@ -9280,7 +9287,7 @@ function overviewMatches(herb) {
     herb.nature,
     herb.meridians,
     herb.chapterName,
-    herb.sectionName,
+    herb.sectionLabel,
     ...(herb.effects || []),
     ...(herb.applications || [])
   ].join(' ').toLowerCase();
@@ -9330,7 +9337,7 @@ function renderOverviewResults() {
           <span class="or-cell">
             <span class="or-label">药名</span>
             <span class="or-name">${escapeHTML(herb.name)}</span>
-            <span class="or-sub">${escapeHTML(herb.sectionName)}</span>
+            ${herb.sectionLabel ? `<span class="or-sub">${escapeHTML(herb.sectionLabel)}</span>` : ''}
           </span>
           <span class="or-cell">
             <span class="or-label">性味</span>
@@ -9389,7 +9396,7 @@ function renderOverview() {
       <div class="overview-head">
         <div>
           <p class="eyebrow">ALL HERBS · 药物总览</p>
-          <h1>全部药材</h1>
+          <h1>药物总览</h1>
           <p>${TOTAL_HERBS} 味 · 按章节、掌握状态筛选；点任意一味查看完整知识点，也可以直接练。</p>
         </div>
         <div class="actions">
@@ -9456,7 +9463,9 @@ function renderChapter(chapterId) {
   const accuracy = chapterAccuracy(chapter.id);
   const wrong = chapterWrongCount(chapter);
   const unpassed = chapter.herbs.filter(herb => !getHerbProgress(herb).passed);
-  const showSectionTitle = !(chapter.sections.length === 1 && chapter.sections[0].name === '全部药材');
+  const implicitSection = chapter.sections.length === 1 && chapter.sections[0].name === '全部药材';
+  const showSectionTitle = !implicitSection;
+  const kickerMeta = implicitSection ? `${chapter.herbs.length} 味` : `${chapter.sections.length} 节`;
 
   const sectionsHTML = chapter.sections.map(section => {
     const items = section.herbs.map(herb => {
@@ -9489,12 +9498,7 @@ function renderChapter(chapterId) {
             <div class="section-name">${escapeHTML(section.name)}</div>
             <span class="section-count">${section.herbs.length} 味</span>
           </div>
-        ` : `
-          <div class="section-heading">
-            <div class="section-name">本章药材</div>
-            <span class="section-count">${section.herbs.length} 味</span>
-          </div>
-        `}
+        ` : ''}
         <div class="herb-grid">${items}</div>
       </section>
     `;
@@ -9504,7 +9508,7 @@ function renderChapter(chapterId) {
     <div class="wrap view">
       <button class="back-link" data-action="nav-map">← 返回地图</button>
       <header class="chapter-hero">
-        <p class="chapter-kicker">第 ${chapter.id} 章 · ${chapter.sections.length} 节</p>
+        <p class="chapter-kicker">第 ${chapter.id} 章 · ${kickerMeta}</p>
         <h1 class="chapter-title">${escapeHTML(chapter.name)}</h1>
         ${chapter.intro ? `<p class="chapter-intro">${escapeHTML(chapter.intro)}</p>` : ''}
         <div class="chapter-stats">
@@ -9515,7 +9519,7 @@ function renderChapter(chapterId) {
         </div>
         <div class="actions">
           <button class="btn btn-primary" data-action="start-chapter" data-chapter="${chapter.id}" data-mode="unpassed">
-            ${unpassed.length ? `继续闯关 · 剩余 ${unpassed.length} 味` : '复习全部药材'}
+            ${unpassed.length ? `继续闯关 · 剩余 ${unpassed.length} 味` : '复习全部'}
           </button>
           ${unpassed.length ? `<button class="btn btn-ghost" data-action="start-chapter" data-chapter="${chapter.id}" data-mode="all">完整复习</button>` : ''}
           <button class="btn btn-soft" data-action="open-report" data-chapter="${chapter.id}">查看本章战报</button>
@@ -9608,7 +9612,7 @@ function renderQuiz() {
         <div class="quiz-grid">
           <div class="quiz-main">
             <header class="quiz-herb">
-              <p class="eyebrow">${escapeHTML(herb.chapterName)} · ${escapeHTML(herb.sectionName)}</p>
+              <p class="eyebrow">${escapeHTML(herbContext(herb))}</p>
               <h1 class="herb-title">${escapeHTML(herb.name)}</h1>
               <p class="herb-sub">第 ${quiz.qIndex + 1} / ${quiz.questions.length} 题 · ${question.label}</p>
               <div class="q-steps">${steps}</div>
@@ -9706,7 +9710,7 @@ function renderHerbResult() {
       <div class="quiz-wrap">
         <div class="quiz-top">
           <button class="back-link" data-action="${backInfo.action}">${backInfo.label}</button>
-          <span class="muted" style="font-size:11px">${escapeHTML(herb.chapterName)} · ${escapeHTML(herb.sectionName)}</span>
+          <span class="muted" style="font-size:11px">${escapeHTML(herbContext(herb))}</span>
         </div>
         <div class="quiz-grid">
           <div class="quiz-main">
@@ -9767,7 +9771,7 @@ function renderReport() {
       <div class="wrong-row">
         <div class="wr-main">
           <div class="wr-name">${escapeHTML(herb.name)} <span class="tag tag-wrong">错 ${entry.wrongCount || 0} 次</span></div>
-          <div class="wr-meta">${escapeHTML(herb.sectionName)} · 连续答对 ${entry.streak || 0}/2</div>
+          <div class="wr-meta">${herb.sectionLabel ? escapeHTML(herb.sectionLabel) + ' · ' : ''}连续答对 ${entry.streak || 0}/2</div>
         </div>
         <button class="btn btn-sm btn-soft" data-action="practice-wrong" data-herb="${herb.id}">重练</button>
       </div>
@@ -9830,7 +9834,7 @@ function renderReport() {
               <div class="weak-callout">
                 <span class="wc-label">还没有数据</span>
                 <b>先答几题</b>
-                <p>完成本章药材后，这里会指出你最薄弱的题型。</p>
+                <p>完成本章后，这里会指出你最薄弱的题型。</p>
               </div>
             `}
           </section>
@@ -9878,7 +9882,7 @@ function renderWrongBook() {
           </div>
           ${dueNow ? '<span class="due-badge">今天该复习</span>' : (state.settings.ebbinghaus ? `<span class="tag tag-muted">${escapeHTML(dueLabel(herb))}</span>` : '')}
         </div>
-        <div class="wrong-meta">错 ${entry.wrongCount || 0} 次 · ${escapeHTML(herb.sectionName)}</div>
+        <div class="wrong-meta">错 ${entry.wrongCount || 0} 次${herb.sectionLabel ? ' · ' + escapeHTML(herb.sectionLabel) : ''}</div>
         <div class="wrong-card-bottom">
           <div class="streak-box">
             <span class="streak-dots" aria-hidden="true"><span class="${streak >= 1 ? 'on' : ''}"></span><span class="${streak >= 2 ? 'on' : ''}"></span></span>
@@ -9956,7 +9960,7 @@ function renderSummary() {
               return `<div class="wrong-row">
                 <div class="wr-main">
                   <div class="wr-name">${escapeHTML(herb.name)} ${item.allCorrect ? '<span class="tag tag-passed">全对</span>' : '<span class="tag tag-wrong">' + item.correctCount + '/' + item.total + '</span>'}</div>
-                  <div class="wr-meta">${escapeHTML(herb.chapterName)} · ${escapeHTML(herb.sectionName)}</div>
+                  <div class="wr-meta">${escapeHTML(herbContext(herb))}</div>
                 </div>
               </div>`;
             }).join('')}
@@ -9999,14 +10003,14 @@ function renderHerbModal() {
           <div>
             <p class="eyebrow">HERB · 药物详情</p>
             <h2 class="modal-title" id="herb-modal-title">${escapeHTML(herb.name)}</h2>
-            <p class="modal-sub">${escapeHTML(herb.chapterName)} · ${escapeHTML(herb.sectionName)}</p>
+            <p class="modal-sub">${escapeHTML(herbContext(herb))}</p>
           </div>
           <button class="modal-close" data-action="close-modal" aria-label="关闭">×</button>
         </div>
 
         <div class="herb-modal-meta">
           <span class="tag tag-muted">第 ${herb.chapterId} 章</span>
-          <span class="tag tag-muted">${escapeHTML(herb.sectionName)}</span>
+          ${herb.sectionLabel ? `<span class="tag tag-muted">${escapeHTML(herb.sectionLabel)}</span>` : ''}
           ${wrong ? '<span class="tag tag-wrong">错题</span>' : ''}
           ${progress.passed ? '<span class="tag tag-passed">已掌握</span>' : ''}
           ${isDue(herb) ? '<span class="tag tag-due">待复习</span>' : ''}
