@@ -492,6 +492,8 @@ a{color:var(--primary)}
 .kc-title{display:flex;align-items:center;gap:7px;margin:0;font-size:13px;font-weight:800;letter-spacing:.03em}
 .kc-title::before{content:"✦";color:var(--accent);font-size:13px}
 .kc-herb{font-family:var(--font-serif);color:var(--primary);font-size:14px}
+.kc-mode{display:inline-flex;align-items:center;border-radius:999px;background:var(--accent-soft);color:#8c5b1f;padding:1px 7px;font-size:9px;font-weight:700;letter-spacing:.04em}
+.kc-hint{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);color:var(--muted-2);font-size:10.5px;line-height:1.6}
 .kc-row{padding:11px 0;border-bottom:1px dashed var(--line)}
 .kc-row:last-child{border-bottom:0;padding-bottom:2px}
 .kc-row.focus{background:linear-gradient(90deg,var(--primary-softer),transparent);border-radius:11px;padding:11px 9px;margin:0 -9px;border-bottom-color:transparent}
@@ -9590,8 +9592,8 @@ function renderQuiz() {
   ` : '';
 
   const knowledge = answered
-    ? renderKnowledgeCard(herb, question.type)
-    : `<div class="placeholder-card"><b>知识点卡片</b>答完本题后，这里会展开这味药的完整知识点。</div>`;
+    ? renderKnowledgeCard(herb, question.type, { upTo: question.type })
+    : `<div class="placeholder-card"><b>知识点卡片</b>答完本题后，这里会按答题进度展开知识点；三题答完后再看完整卡片。</div>`;
 
   const runBar = run ? `
     <div class="quiz-run">
@@ -9640,7 +9642,13 @@ function renderQuiz() {
   `;
 }
 
-function renderKnowledgeCard(herb, focusType) {
+function renderKnowledgeCard(herb, focusType, options = {}) {
+  const upTo = options.upTo || null;
+  const revealIndex = upTo ? TYPE_ORDER.indexOf(upTo) : 2;
+  const showNature = revealIndex >= 0;
+  const showEffects = revealIndex >= 1;
+  const showApplications = revealIndex >= 2;
+  const showHint = Boolean(upTo && upTo !== 'applications');
   const effects = (herb.effects || []).map(effect => `<span class="chip">${escapeHTML(effect)}</span>`).join('');
   const applications = (herb.applications || []).map(item => `<li>${escapeHTML(item)}</li>`).join('');
   return `
@@ -9649,21 +9657,28 @@ function renderKnowledgeCard(herb, focusType) {
         <h3 class="kc-title">知识点卡片</h3>
         <span class="kc-herb">${escapeHTML(herb.name)}</span>
       </div>
-      <div class="kc-row ${focusType === 'nature' ? 'focus' : ''}">
-        <div class="kc-label">性味归经</div>
-        <div class="kc-value">
-          <strong>${escapeHTML(herb.nature)}</strong>
-          <span class="kc-sub">${herb.meridians ? '归 ' + escapeHTML(herb.meridians) : '原书未载归经'}</span>
+      ${showNature ? `
+        <div class="kc-row ${focusType === 'nature' ? 'focus' : ''}">
+          <div class="kc-label">性味归经</div>
+          <div class="kc-value">
+            <strong>${escapeHTML(herb.nature)}</strong>
+            <span class="kc-sub">${herb.meridians ? '归 ' + escapeHTML(herb.meridians) : '原书未载归经'}</span>
+          </div>
         </div>
-      </div>
-      <div class="kc-row ${focusType === 'effects' ? 'focus' : ''}">
-        <div class="kc-label">功效</div>
-        <div class="kc-value"><div class="chips">${effects || '<span class="muted">暂无</span>'}</div></div>
-      </div>
-      <div class="kc-row ${focusType === 'applications' ? 'focus' : ''}">
-        <div class="kc-label">临床应用</div>
-        <div class="kc-value"><ol class="app-list">${applications || '<li>暂无</li>'}</ol></div>
-      </div>
+      ` : ''}
+      ${showEffects ? `
+        <div class="kc-row ${focusType === 'effects' ? 'focus' : ''}">
+          <div class="kc-label">功效</div>
+          <div class="kc-value"><div class="chips">${effects || '<span class="muted">暂无</span>'}</div></div>
+        </div>
+      ` : ''}
+      ${showApplications ? `
+        <div class="kc-row ${focusType === 'applications' ? 'focus' : ''}">
+          <div class="kc-label">临床应用</div>
+          <div class="kc-value"><ol class="app-list">${applications || '<li>暂无</li>'}</ol></div>
+        </div>
+      ` : ''}
+      ${showHint ? '<div class="kc-hint">完整知识点卡片会在三道题全部答完后展开。</div>' : ''}
     </div>
   `;
 }
