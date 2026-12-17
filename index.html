@@ -58,6 +58,7 @@ a{color:var(--primary)}
   position:absolute;width:1px;height:1px;padding:0;margin:-1px;
   overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
 }
+[hidden]{display:none !important}
 .wrap{width:min(1120px,100%);margin:0 auto;padding:28px 22px 76px}
 .muted{color:var(--muted)}
 .eyebrow{
@@ -262,6 +263,81 @@ a{color:var(--primary)}
 .map-foot p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
 .map-foot b{color:var(--ink-2)}
 .link-btn{padding:0;color:var(--primary);font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- all herbs overview ---------- */
+.overview-wrap{max-width:1000px;margin:0 auto}
+.overview-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.overview-head h1{margin:0 0 5px;font-family:var(--font-serif);font-size:clamp(30px,4vw,38px);letter-spacing:.02em}
+.overview-head p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.75}
+.overview-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.overview-toolbar{
+  display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:10px;box-shadow:var(--shadow-sm);margin:14px 0 8px;
+}
+.search-box{
+  display:flex;align-items:center;gap:8px;flex:1 1 220px;min-width:170px;
+  min-height:42px;padding:0 12px;border:1px solid transparent;border-radius:11px;
+  background:var(--bg);transition:background .18s ease,border-color .18s ease;
+}
+.search-box:focus-within{background:#fff;border-color:rgba(47,107,95,.38)}
+.search-icon{color:var(--muted-2);font-size:15px;line-height:1}
+.search-box input{
+  width:100%;min-width:0;border:0;outline:0;background:transparent;
+  font:inherit;font-size:13px;color:var(--ink);
+}
+.search-box input::placeholder{color:var(--muted-2)}
+.overview-toolbar select{
+  min-height:42px;max-width:180px;padding:0 10px;
+  border:1px solid var(--line);border-radius:11px;background:#fff;
+  color:var(--ink-2);font:inherit;font-size:12px;
+}
+.overview-toolbar select:focus-visible{outline:3px solid rgba(47,107,95,.22);outline-offset:1px}
+.overview-toolbar .btn{min-height:40px}
+.overview-count{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 2px;color:var(--muted);font-size:11.5px}
+.overview-group{margin:14px 0}
+.overview-group-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 7px;padding:0 2px}
+.overview-group-title{display:flex;align-items:center;gap:8px;font-family:var(--font-serif);font-size:17px;letter-spacing:.02em}
+.overview-group-title::before{content:"";width:4px;height:15px;border-radius:4px;background:var(--primary);flex:0 0 auto}
+.overview-group-count{color:var(--muted);font-size:10.5px;white-space:nowrap}
+.overview-list{display:grid;gap:6px}
+.overview-columns{
+  display:grid;
+  grid-template-columns:minmax(128px,1fr) minmax(138px,1.15fr) minmax(0,1.5fr) minmax(0,1.5fr) 62px;
+  gap:12px;padding:0 14px 6px;
+  color:var(--muted-2);font-size:10px;font-weight:800;letter-spacing:.08em;
+}
+.overview-row{
+  display:grid;
+  grid-template-columns:minmax(128px,1fr) minmax(138px,1.15fr) minmax(0,1.5fr) minmax(0,1.5fr) 62px;
+  gap:12px;align-items:start;width:100%;text-align:left;
+  padding:10px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.overview-row:hover{transform:translateY(-1px);border-color:rgba(47,107,95,.3);box-shadow:var(--shadow-sm)}
+.or-cell{min-width:0;display:flex;flex-direction:column;gap:2px}
+.or-label{display:none;color:var(--muted-2);font-size:9px;font-weight:800;letter-spacing:.06em;margin-bottom:1px}
+.or-name{font-family:var(--font-serif);font-size:15.5px;font-weight:700;line-height:1.3;color:var(--ink)}
+.or-sub{color:var(--muted);font-size:10.5px;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+.or-nature-text{color:var(--ink-2);font-size:11.5px;line-height:1.5}
+.or-full{color:var(--muted);font-size:11.5px;line-height:1.6;white-space:normal;overflow-wrap:anywhere}
+.or-tag-wrap{display:flex;align-items:flex-start;gap:5px;flex-wrap:wrap}
+.overview-empty{border:1px dashed var(--line-strong);border-radius:22px;background:rgba(255,255,255,.62);padding:46px 22px;text-align:center;color:var(--muted)}
+.overview-empty h2{margin:0 0 6px;font-family:var(--font-serif);font-size:22px;color:var(--ink)}
+.overview-empty p{margin:0 auto 16px;max-width:34ch;font-size:12.5px;line-height:1.75}
+
+/* ---------- herb detail modal ---------- */
+.modal-wide{width:min(640px,100%)}
+.herb-modal-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-4px 0 10px}
+.herb-modal-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:10px 0}
+.herb-modal-stat{background:var(--bg);border:1px solid rgba(226,232,223,.8);border-radius:10px;padding:8px 9px;min-width:0}
+.herb-modal-stat span{display:block;color:var(--muted);font-size:9.5px;line-height:1.4;margin-bottom:2px}
+.herb-modal-stat b{display:block;color:var(--ink);font-size:13px;line-height:1.35;font-weight:700}
+.modal .knowledge-card{border:0;box-shadow:none;padding:8px 0 0;background:transparent;animation:none}
+.modal .knowledge-card .kc-head{padding-top:2px}
+.herb-modal-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.herb-modal-actions .actions{gap:6px}
+.herb-modal-actions .btn{min-height:38px;padding:8px 12px;font-size:12px}
 
 /* ---------- chapter detail ---------- */
 .chapter-hero{
@@ -671,12 +747,26 @@ a{color:var(--primary)}
   .summary-stats{grid-template-columns:1fr 1fr}
   .result-actions .btn{flex:1 1 100%}
   .actions .btn{flex:1 1 auto}
+  .overview-stats{grid-template-columns:1fr 1fr}
+  .overview-head h1{font-size:29px}
+  .overview-toolbar{padding:8px}
+  .search-box{flex:1 1 100%}
+  .overview-toolbar select{max-width:none;flex:1 1 140px}
+  .overview-columns{display:none}
+  .overview-row{grid-template-columns:1fr;gap:7px;padding:12px}
+  .or-label{display:block}
+  .or-sub{white-space:normal}
+  .herb-modal-stats{grid-template-columns:1fr 1fr}
   .modal{padding:18px;border-radius:18px}
   .toast-root{bottom:18px}
   .kc-row.focus{margin:0 -6px;padding:11px 6px}
 }
 @media (max-width: 420px){
-  .nav-btn{padding:8px 10px}
+  .brand{gap:8px}
+  .brand-seal{width:34px;height:34px;font-size:19px;border-radius:10px}
+  .brand-text strong{font-size:14px}
+  .nav-btn{padding:7px 7px;font-size:11px;gap:4px}
+  .icon-btn{width:34px;height:34px}
   .chapter-stats{gap:7px}
   .stat{padding:10px}
   .stat-value{font-size:19px}
@@ -705,7 +795,7 @@ a{color:var(--primary)}
    2. 存储层：localStorage 进度、错题本、复习计划
    3. 出题层：QUESTION_TYPES + 干扰项生成
    4. 业务层：答题、判分、解锁、错题、复习
-   5. 视图层：地图 / 章节 / 答题 / 战报 / 错题本 / 设置
+   5. 视图层：地图 / 药物总览 / 章节 / 答题 / 战报 / 错题本 / 设置
    ========================================================================== */
 
 'use strict';
@@ -8274,6 +8364,11 @@ function getHerbProgress(herb) {
   return chapterState.herbs[herb.id];
 }
 
+function herbPassed(herb) {
+  const chapterState = state.chapters[herb.chapterId];
+  return Boolean(chapterState && chapterState.herbs && chapterState.herbs[herb.id] && chapterState.herbs[herb.id].passed);
+}
+
 function getWrongEntry(herbId) {
   return state.wrongBook[herbId] || null;
 }
@@ -8284,7 +8379,7 @@ function chapterAccuracy(chapterId) {
 }
 
 function chapterPassedCount(chapter) {
-  return chapter.herbs.filter(herb => getHerbProgress(herb).passed).length;
+  return chapter.herbs.filter(herb => herbPassed(herb)).length;
 }
 
 function chapterMastery(chapter) {
@@ -8624,6 +8719,7 @@ const App = {
   report: null,
   summary: null,
   wrongFilter: 'all',
+  overview: { query: '', chapter: 'all', status: 'all' },
   modal: null
 };
 
@@ -8726,13 +8822,14 @@ function startChapter(chapterId, mode = 'unpassed') {
     startedAt: Date.now(),
     mode
   };
-  startHerbQuiz(queue[0]);
+  startHerbQuiz(queue[0], 'chapter');
   go('quiz');
 }
 
-function startHerbQuiz(herb) {
+function startHerbQuiz(herb, origin = 'chapter') {
   App.quiz = {
     herb,
+    origin,
     questions: buildQuestions(herb),
     qIndex: 0,
     answers: [],
@@ -8743,9 +8840,14 @@ function startHerbQuiz(herb) {
   };
 }
 
-function practiceHerb(herbId, runType = 'single') {
+function practiceHerb(herbId, runType = 'single', origin = 'chapter') {
   const herb = herbById(herbId);
   if (!herb) return;
+  if (runType === 'single' && !isUnlocked(herb.chapterIndex)) {
+    toast('本章还未解锁，先完成上一章吧');
+    return;
+  }
+  App.modal = null;
   if (runType === 'single') {
     App.run = null;
   } else if (runType === 'wrong') {
@@ -8757,7 +8859,7 @@ function practiceHerb(herbId, runType = 'single') {
       startedAt: Date.now()
     };
   }
-  startHerbQuiz(herb);
+  startHerbQuiz(herb, origin);
   go('quiz');
 }
 
@@ -8774,7 +8876,7 @@ function startWrongPractice(ids) {
     results: [],
     startedAt: Date.now()
   };
-  startHerbQuiz(queue[0]);
+  startHerbQuiz(queue[0], 'wrong');
   go('quiz');
 }
 
@@ -8791,7 +8893,7 @@ function startDuePractice() {
     results: [],
     startedAt: Date.now()
   };
-  startHerbQuiz(due[0]);
+  startHerbQuiz(due[0], 'review');
   go('quiz');
 }
 
@@ -8907,7 +9009,7 @@ function finishHerb() {
 
 function retryHerb() {
   if (!App.quiz) return;
-  startHerbQuiz(App.quiz.herb);
+  startHerbQuiz(App.quiz.herb, App.quiz.origin || 'chapter');
   render();
   scrollToQuizTop();
 }
@@ -8924,15 +9026,19 @@ function scrollToQuizTop() {
 function nextHerb() {
   const run = App.run;
   if (!run) {
-    const chapterId = App.quiz ? App.quiz.herb.chapterId : null;
+    const quiz = App.quiz;
+    const chapterId = quiz ? quiz.herb.chapterId : null;
+    const origin = quiz ? quiz.origin : 'chapter';
     App.quiz = null;
-    if (chapterId) go('chapter', { chapterId });
+    if (origin === 'overview') go('overview');
+    else if (chapterId) go('chapter', { chapterId });
     else go('map');
     return;
   }
   if (run.index + 1 < run.queue.length) {
     run.index += 1;
-    startHerbQuiz(run.queue[run.index]);
+    const origin = run.type === 'chapter' ? 'chapter' : (run.type === 'wrong' ? 'wrong' : 'review');
+    startHerbQuiz(run.queue[run.index], origin);
     render();
     scrollToQuizTop();
     return;
@@ -8949,7 +9055,9 @@ function nextHerb() {
 }
 
 function backFromQuiz() {
-  const herb = App.quiz ? App.quiz.herb : null;
+  const quiz = App.quiz;
+  const herb = quiz ? quiz.herb : null;
+  const origin = quiz ? quiz.origin : 'chapter';
   const run = App.run;
   App.quiz = null;
   App.run = null;
@@ -8957,6 +9065,8 @@ function backFromQuiz() {
     go('wrong');
   } else if (run && run.type === 'review') {
     go('map');
+  } else if (origin === 'overview') {
+    go('overview');
   } else if (herb) {
     go('chapter', { chapterId: herb.chapterId });
   } else {
@@ -9006,6 +9116,10 @@ function render() {
   else if (App.view === 'quiz') root.innerHTML = renderQuiz();
   else if (App.view === 'report') root.innerHTML = renderReport();
   else if (App.view === 'wrong') root.innerHTML = renderWrongBook();
+  else if (App.view === 'overview') {
+    root.innerHTML = renderOverview();
+    renderOverviewResults();
+  }
   else if (App.view === 'summary') root.innerHTML = renderSummary();
   else root.innerHTML = renderMap();
   renderModal();
@@ -9015,6 +9129,7 @@ function renderTopbar() {
   const wrongCount = Object.keys(state.wrongBook).length;
   const nav = [
     { key: 'map', label: '地图', action: 'nav-map' },
+    { key: 'overview', label: '药材', action: 'nav-overview' },
     { key: 'wrong', label: '错题本', action: 'nav-wrong' }
   ];
   document.getElementById('topbar').innerHTML = `
@@ -9123,8 +9238,198 @@ function renderMap() {
       <div class="chapter-grid">${chapterCards}</div>
       <div class="map-foot">
         <p>当前规则：按章解锁 <b>${state.settings.sequentialUnlock ? '开' : '关'}</b> · 解锁阈值 <b>${Math.round(state.settings.unlockThreshold * 100)}%</b> · 间隔复习 <b>${state.settings.ebbinghaus ? '开' : '关'}</b></p>
-        <button class="link-btn" data-action="open-settings">调整规则</button>
+        <div class="actions" style="gap:12px">
+          <button class="link-btn" data-action="nav-overview">全部药材总览 →</button>
+          <button class="link-btn" data-action="open-settings">调整规则</button>
+        </div>
       </div>
+    </div>
+  `;
+}
+
+function overviewHasFilters() {
+  const f = App.overview || {};
+  return Boolean((f.query || '').trim())
+    || (f.chapter || 'all') !== 'all'
+    || (f.status || 'all') !== 'all';
+}
+
+function overviewStatusTags(herb) {
+  const tags = [];
+  if (state.wrongBook[herb.id]) tags.push('<span class="tag tag-wrong">错题</span>');
+  else if (herbPassed(herb)) tags.push('<span class="tag tag-passed">已掌握</span>');
+  else tags.push('<span class="tag tag-muted">未学</span>');
+  if (isDue(herb)) tags.push('<span class="tag tag-due">待复习</span>');
+  return tags.join('');
+}
+
+function overviewMatches(herb) {
+  const f = App.overview || {};
+  const chapter = f.chapter || 'all';
+  const status = f.status || 'all';
+  if (chapter !== 'all' && herb.chapterId !== Number(chapter)) return false;
+  if (status === 'passed' && !herbPassed(herb)) return false;
+  if (status === 'wrong' && !state.wrongBook[herb.id]) return false;
+  if (status === 'due' && !isDue(herb)) return false;
+  if (status === 'not-passed' && herbPassed(herb)) return false;
+  if (status === 'new' && (herbPassed(herb) || state.wrongBook[herb.id])) return false;
+  const query = (f.query || '').trim().toLowerCase();
+  if (!query) return true;
+  const haystack = [
+    herb.name,
+    herb.nature,
+    herb.meridians,
+    herb.chapterName,
+    herb.sectionName,
+    ...(herb.effects || []),
+    ...(herb.applications || [])
+  ].join(' ').toLowerCase();
+  return query.split(/\s+/).filter(Boolean).every(term => haystack.includes(term));
+}
+
+function renderOverviewResults() {
+  const container = document.getElementById('overview-results');
+  if (!container) return;
+  const filtered = HERBS.filter(overviewMatches);
+  const countEl = document.getElementById('overview-count');
+  if (countEl) countEl.textContent = `共 ${TOTAL_HERBS} 味 · 当前显示 ${filtered.length} 味`;
+  const reset = document.getElementById('overview-reset');
+  if (reset) reset.hidden = !overviewHasFilters();
+  const columnHead = document.getElementById('overview-columns');
+  if (columnHead) columnHead.hidden = filtered.length === 0;
+
+  if (!filtered.length) {
+    container.innerHTML = `
+      <div class="overview-empty">
+        <div class="empty-icon">⌕</div>
+        <h2>没有找到匹配的药材</h2>
+        <p>试试只搜药名，或清空章节 / 状态筛选。</p>
+        <button class="btn btn-primary" data-action="clear-overview">清空筛选</button>
+      </div>
+    `;
+    return;
+  }
+
+  const groups = new Map();
+  filtered.forEach(herb => {
+    if (!groups.has(herb.chapterId)) groups.set(herb.chapterId, []);
+    groups.get(herb.chapterId).push(herb);
+  });
+
+  let html = '';
+  CHAPTERS.forEach(chapter => {
+    const items = groups.get(chapter.id);
+    if (!items || !items.length) return;
+    const rows = items.map(herb => {
+      const effects = herb.effects || [];
+      const applications = herb.applications || [];
+      const preview = effects.join('、');
+      const appPreview = applications.join('；');
+      return `
+        <button class="overview-row" data-action="open-herb" data-herb="${herb.id}" title="查看 ${escapeHTML(herb.name)} 的完整知识点">
+          <span class="or-cell">
+            <span class="or-label">药名</span>
+            <span class="or-name">${escapeHTML(herb.name)}</span>
+            <span class="or-sub">${escapeHTML(herb.sectionName)}</span>
+          </span>
+          <span class="or-cell">
+            <span class="or-label">性味</span>
+            <span class="or-nature-text">${escapeHTML(herb.nature)}</span>
+            <span class="or-sub">${herb.meridians ? '归 ' + escapeHTML(herb.meridians) : '归经未载'}</span>
+          </span>
+          <span class="or-cell">
+            <span class="or-label">功效</span>
+            <span class="or-full">${escapeHTML(preview || '暂无功效数据')}</span>
+          </span>
+          <span class="or-cell">
+            <span class="or-label">临床应用</span>
+            <span class="or-full">${escapeHTML(appPreview || '暂无临床应用数据')}</span>
+          </span>
+          <span class="or-cell">
+            <span class="or-label">状态</span>
+            <span class="or-tag-wrap">${overviewStatusTags(herb)}</span>
+          </span>
+        </button>
+      `;
+    }).join('');
+    html += `
+      <section class="overview-group">
+        <div class="overview-group-head">
+          <div class="overview-group-title">第 ${chapter.id} 章 ${escapeHTML(chapter.name)}</div>
+          <span class="overview-group-count">${items.length} 味</span>
+        </div>
+        <div class="overview-list">${rows}</div>
+      </section>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+function renderOverview() {
+  const passed = HERBS.filter(herb => herbPassed(herb)).length;
+  const wrong = Object.keys(state.wrongBook).length;
+  const due = dueHerbs().length;
+  const f = App.overview || { query: '', chapter: 'all', status: 'all' };
+
+  const chapterOptions = CHAPTERS.map(chapter => `
+    <option value="${chapter.id}" ${String(f.chapter) === String(chapter.id) ? 'selected' : ''}>第 ${chapter.id} 章 ${escapeHTML(chapter.name)}</option>
+  `).join('');
+
+  const statusOptions = [
+    ['all', '全部状态'],
+    ['passed', '已掌握'],
+    ['wrong', '错题'],
+    ['due', '待复习'],
+    ['not-passed', '未通过'],
+    ['new', '未学']
+  ].map(([value, label]) => `<option value="${value}" ${f.status === value ? 'selected' : ''}>${label}</option>`).join('');
+
+  return `
+    <div class="wrap view overview-wrap">
+      <div class="overview-head">
+        <div>
+          <p class="eyebrow">ALL HERBS · 药物总览</p>
+          <h1>全部药材</h1>
+          <p>${TOTAL_HERBS} 味 · 按章节、掌握状态筛选；点任意一味查看完整知识点，也可以直接练。</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost btn-sm" data-action="nav-map">← 返回地图</button>
+        </div>
+      </div>
+
+      <div class="overview-stats">
+        <div class="stat"><span class="stat-label">药材总数</span><span class="stat-value">${TOTAL_HERBS}</span></div>
+        <div class="stat"><span class="stat-label">已掌握</span><span class="stat-value">${passed}</span></div>
+        <div class="stat"><span class="stat-label">错题</span><span class="stat-value">${wrong}</span></div>
+        <div class="stat"><span class="stat-label">待复习</span><span class="stat-value">${due}</span></div>
+      </div>
+
+      <div class="overview-toolbar">
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="overview-search" type="search" value="${escapeHTML(f.query || '')}"
+            placeholder="搜索药名、功效、临床应用" autocomplete="off" spellcheck="false"
+            aria-label="搜索药材">
+        </label>
+        <select id="overview-chapter" aria-label="按章节筛选">
+          <option value="all" ${f.chapter === 'all' ? 'selected' : ''}>全部章节</option>
+          ${chapterOptions}
+        </select>
+        <select id="overview-status" aria-label="按状态筛选">
+          ${statusOptions}
+        </select>
+        <button id="overview-reset" class="btn btn-sm btn-ghost" data-action="clear-overview" ${overviewHasFilters() ? '' : 'hidden'}>清空筛选</button>
+      </div>
+
+      <div class="overview-count" id="overview-count"></div>
+      <div class="overview-columns" id="overview-columns" aria-hidden="true">
+        <span>药名</span>
+        <span>性味</span>
+        <span>功效</span>
+        <span>临床应用</span>
+        <span>状态</span>
+      </div>
+      <div id="overview-results"></div>
     </div>
   `;
 }
@@ -9221,6 +9526,13 @@ function renderChapter(chapterId) {
   `;
 }
 
+function quizBackInfo(quiz, run) {
+  if (run && run.type === 'wrong') return { action: 'nav-wrong', label: '← 返回错题本' };
+  if (run && run.type === 'review') return { action: 'nav-map', label: '← 返回地图' };
+  if (quiz && quiz.origin === 'overview') return { action: 'nav-overview', label: '← 返回总览' };
+  return { action: 'back-chapter', label: '← 返回本章' };
+}
+
 function renderQuiz() {
   const quiz = App.quiz;
   if (!quiz) {
@@ -9284,14 +9596,13 @@ function renderQuiz() {
     </div>
   ` : '';
 
-  const backAction = run && run.type === 'wrong' ? 'nav-wrong' : 'back-chapter';
-  const backLabel = run && run.type === 'wrong' ? '← 返回错题本' : '← 返回本章';
+  const backInfo = quizBackInfo(quiz, run);
 
   return `
     <div class="wrap view">
       <div class="quiz-wrap">
         <div class="quiz-top">
-          <button class="back-link" data-action="${backAction}">${backLabel}</button>
+          <button class="back-link" data-action="${backInfo.action}">${backInfo.label}</button>
           ${runBar}
         </div>
         <div class="quiz-grid">
@@ -9383,17 +9694,18 @@ function renderHerbResult() {
     wrongNote = '<div class="wrongbook-note">这味药仍在错题本，连续全对 2 次后自动移出。</div>';
   }
 
+  const backInfo = quizBackInfo(quiz, run);
   const nextLabel = run
     ? (run.index + 1 < run.queue.length
       ? '下一味 →'
-      : (run.type === 'chapter' ? '查看本章战报 →' : '查看重练结果 →'))
-    : '返回本章';
+      : (run.type === 'chapter' ? '查看本章战报 →' : (run.type === 'review' ? '查看复习结果 →' : '查看重练结果 →')))
+    : (quiz.origin === 'overview' ? '返回总览' : '返回本章');
 
   return `
     <div class="wrap view">
       <div class="quiz-wrap">
         <div class="quiz-top">
-          <button class="back-link" data-action="${run && run.type === 'wrong' ? 'nav-wrong' : 'back-chapter'}">${run && run.type === 'wrong' ? '← 返回错题本' : '← 返回本章'}</button>
+          <button class="back-link" data-action="${backInfo.action}">${backInfo.label}</button>
           <span class="muted" style="font-size:11px">${escapeHTML(herb.chapterName)} · ${escapeHTML(herb.sectionName)}</span>
         </div>
         <div class="quiz-grid">
@@ -9661,6 +9973,73 @@ function renderSummary() {
 }
 
 /* ============================== 6. 弹层 / 设置 ============================== */
+function renderHerbModal() {
+  const herb = herbById(App.modal.herbId);
+  if (!herb) {
+    App.modal = null;
+    renderModal();
+    return;
+  }
+  const root = document.getElementById('modal-root');
+  const index = HERBS.findIndex(item => item.id === herb.id);
+  const prev = HERBS[(index - 1 + HERBS.length) % HERBS.length];
+  const next = HERBS[(index + 1) % HERBS.length];
+  const progress = getHerbProgress(herb);
+  const wrong = state.wrongBook[herb.id];
+  const review = state.review[herb.id];
+  const reviewText = review && review.stage === 4
+    ? '已完成'
+    : (review && review.nextAt ? (dueLabel(herb) || '已安排') : '未安排');
+  const streak = wrong ? Math.min(wrong.streak || 0, 2) : 0;
+
+  root.innerHTML = `
+    <div class="modal-overlay" data-action="close-modal">
+      <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="herb-modal-title">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow">HERB · 药物详情</p>
+            <h2 class="modal-title" id="herb-modal-title">${escapeHTML(herb.name)}</h2>
+            <p class="modal-sub">${escapeHTML(herb.chapterName)} · ${escapeHTML(herb.sectionName)}</p>
+          </div>
+          <button class="modal-close" data-action="close-modal" aria-label="关闭">×</button>
+        </div>
+
+        <div class="herb-modal-meta">
+          <span class="tag tag-muted">第 ${herb.chapterId} 章</span>
+          <span class="tag tag-muted">${escapeHTML(herb.sectionName)}</span>
+          ${wrong ? '<span class="tag tag-wrong">错题</span>' : ''}
+          ${progress.passed ? '<span class="tag tag-passed">已掌握</span>' : ''}
+          ${isDue(herb) ? '<span class="tag tag-due">待复习</span>' : ''}
+          ${isUnlocked(herb.chapterIndex) ? '' : '<span class="tag tag-muted">本章未解锁</span>'}
+        </div>
+
+        <div class="herb-modal-stats">
+          <div class="herb-modal-stat"><span>掌握状态</span><b>${progress.passed ? '已通过' : '未通过'}</b></div>
+          <div class="herb-modal-stat"><span>错题次数</span><b>${wrong ? (wrong.wrongCount || 0) + ' 次' : '无'}</b></div>
+          <div class="herb-modal-stat"><span>连续答对</span><b>${wrong ? streak + '/2' : '—'}</b></div>
+          <div class="herb-modal-stat"><span>下次复习</span><b>${escapeHTML(reviewText)}</b></div>
+        </div>
+
+        ${renderKnowledgeCard(herb, null)}
+
+        <div class="herb-modal-actions">
+          <div class="actions">
+            <button class="btn btn-ghost btn-sm" data-action="herb-prev" aria-label="上一味：${escapeHTML(prev.name)}">← 上一味</button>
+            <button class="btn btn-ghost btn-sm" data-action="herb-next" aria-label="下一味：${escapeHTML(next.name)}">下一味 →</button>
+          </div>
+          <div class="actions">
+            ${isUnlocked(herb.chapterIndex)
+              ? `<button class="btn btn-primary btn-sm" data-action="practice-herb" data-herb="${herb.id}" data-origin="overview">练这味</button>`
+              : `<button class="btn btn-ghost btn-sm" disabled>本章未解锁</button>`}
+            <button class="btn btn-ghost btn-sm" data-action="close-modal">关闭</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.classList.add('modal-open');
+}
+
 function renderModal() {
   const root = document.getElementById('modal-root');
   if (!App.modal) {
@@ -9669,6 +10048,11 @@ function renderModal() {
     return;
   }
   document.body.classList.add('modal-open');
+
+  if (App.modal.type === 'herb') {
+    renderHerbModal();
+    return;
+  }
 
   if (App.modal.type === 'reset') {
     root.innerHTML = `
@@ -9780,10 +10164,36 @@ document.addEventListener('click', event => {
       App.run = null;
       go('map');
       break;
+    case 'nav-overview':
+      App.quiz = null;
+      App.run = null;
+      App.modal = null;
+      go('overview');
+      break;
     case 'nav-wrong':
       App.quiz = null;
       App.run = null;
       go('wrong');
+      break;
+    case 'open-herb':
+      App.modal = { type: 'herb', herbId: trigger.dataset.herb };
+      renderModal();
+      break;
+    case 'herb-prev':
+    case 'herb-next':
+      if (App.modal && App.modal.type === 'herb') {
+        const index = HERBS.findIndex(item => item.id === App.modal.herbId);
+        if (index >= 0) {
+          const step = action === 'herb-next' ? 1 : -1;
+          const nextHerbItem = HERBS[(index + step + HERBS.length) % HERBS.length];
+          App.modal.herbId = nextHerbItem.id;
+          renderModal();
+        }
+      }
+      break;
+    case 'clear-overview':
+      App.overview = { query: '', chapter: 'all', status: 'all' };
+      render();
       break;
     case 'open-chapter':
       go('chapter', { chapterId: Number(trigger.dataset.chapter) });
@@ -9792,7 +10202,11 @@ document.addEventListener('click', event => {
       startChapter(Number(trigger.dataset.chapter), trigger.dataset.mode || 'unpassed');
       break;
     case 'practice-herb':
-      practiceHerb(trigger.dataset.herb, 'single');
+      practiceHerb(
+        trigger.dataset.herb,
+        'single',
+        trigger.dataset.origin === 'overview' ? 'overview' : 'chapter'
+      );
       break;
     case 'practice-wrong':
       startWrongPractice([trigger.dataset.herb]);
@@ -9862,6 +10276,24 @@ document.addEventListener('click', event => {
       break;
     default:
       break;
+  }
+});
+
+document.addEventListener('input', event => {
+  if (event.target && event.target.id === 'overview-search') {
+    App.overview.query = event.target.value;
+    renderOverviewResults();
+  }
+});
+
+document.addEventListener('change', event => {
+  if (!event.target) return;
+  if (event.target.id === 'overview-chapter') {
+    App.overview.chapter = event.target.value;
+    renderOverviewResults();
+  } else if (event.target.id === 'overview-status') {
+    App.overview.status = event.target.value;
+    renderOverviewResults();
   }
 });
 
